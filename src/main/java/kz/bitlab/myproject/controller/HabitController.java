@@ -17,13 +17,8 @@ public class HabitController {
     private final UserService userService;
 
     @PostMapping
-    public Habit addHabit(@RequestBody Habit habit) {
-        return habbitService.addHabit(habit);
     }
 
     @GetMapping("/by-user")
-    public List<Habit> getHabitsByUser(@RequestParam String username) {
-        User user = userService.findByUsername(username).orElse(null);
-        return habbitService.getUserHabits(user);
     }
 }

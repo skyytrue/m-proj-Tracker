@@ -21,18 +21,15 @@ public class HabbitServiceImpl implements HabbitService {
     private final HabitLogRepository habitLogRepository;
 
     @Override
-    public Habit createHabit(Habit habit) {
 
         return habitRepository.save(habit);
     }
 
     @Override
-    public List<Habit> getUserHabits(User user) {
         return habitRepository.findByUser(user);
     }
 
     @Override
-    public HabitLog markHabitDone(Habit habit) {
         HabitLog habitLog = new HabitLog();
         habitLog.setHabit(habit);
         habitLog.setDone(true);
@@ -47,17 +44,13 @@ public class HabbitServiceImpl implements HabbitService {
     }
 
     @Override
-    public Habit addHabit(Habit habit) {
         return habitRepository.save(habit);
     }
 
     @Override
-    public HabitLog saveHabitLog(HabitLog habitLog) {
         return habitLogRepository.save(habitLog);
     }
 
     @Override
-    public Optional<HabitLog> getLogByHabitAndDate(Habit habit, LocalDate date) {
-        return habitLogRepository.findByHabitAndDate(habit, date);
     }
 }

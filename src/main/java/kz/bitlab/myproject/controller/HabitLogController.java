@@ -19,8 +19,6 @@ public class HabitLogController {
     private final UserService userService;
 
     @PostMapping
-    public HabitLog saveHabitLog(@RequestBody HabitLog habitLog) {
-        return habbitService.saveHabitLog(habitLog);
     }
 
     @GetMapping("/by-habit/{habitId}")
@@ -28,7 +26,6 @@ public class HabitLogController {
         Habit habit =habbitService.getUserHabits(null)
                 .stream().filter(h->h.getId().equals(habitId)).findFirst().orElseThrow();
 
-                return habbitService.getLogByHabitAndDate(habit, LocalDate.parse(date)).orElseThrow();
     }
 
 }

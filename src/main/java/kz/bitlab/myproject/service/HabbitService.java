@@ -11,11 +11,5 @@ import java.util.Optional;
 
 @Service
 public interface HabbitService {
-    Habit createHabit(Habit habit);
-    List<Habit> getUserHabits(User user);
-    HabitLog markHabitDone(Habit habit);
     List<HabitLog> getHabitLogs(Habit habit);
-    Habit addHabit(Habit habit);
-    HabitLog saveHabitLog(HabitLog habitLog);
-    Optional<HabitLog> getLogByHabitAndDate(Habit habit, LocalDate date);
 }
